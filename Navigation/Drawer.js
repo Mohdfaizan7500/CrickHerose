@@ -20,10 +20,35 @@ import RateUs from '../Screens/AppScreen/DrawerScreens/RateUs';
 import AppCode from '../Screens/AppScreen/DrawerScreens/AppCode';
 import MyPerformance from '../Screens/AppScreen/DrawerScreens/MyPerformance';
 import { HomeIcon } from '../Assets/Icons/SVGIcons';
+import { s, vs } from 'react-native-size-matters';
+import CustomDrawer from '../Components/DrawerComponent/CustomDrawer';
 const DrawerTabs = createDrawerNavigator();
 const Drawer = () => {
     return (
-        <DrawerTabs.Navigator>
+        <DrawerTabs.Navigator
+            drawerContent={props => <CustomDrawer {...props} />}
+             screenOptions={{
+                drawerActiveBackgroundColor: '#fff',
+                drawerActiveTintColor: '#dd2424ff',
+                drawerInactiveTintColor: '#6d7075ff',
+                headerShown: true,
+                drawerPosition: 'left',
+                drawerLabelStyle: {
+                    marginLeft: s(0),
+                    // fontFamily: "Roboto-Medium",
+                    fontSize: s(12)
+                },
+                drawerStyle: {
+                    width: "80%",
+                    // Add any additional styles for the drawer here
+                },
+                headerStyle: {
+                    // backgroundColor: "red",
+                    height: vs(45)
+                },
+                // headerRight: () => HeaderRightContainer()
+            }}
+        >
             <DrawerTabs.Screen
                 name='BottomTabs'
                 component={BottomTabs}
