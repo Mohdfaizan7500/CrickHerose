@@ -3,15 +3,16 @@ import React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import ForYouScreen from './Homescreen/ForYouScreen';
 import ClubScreen from './Homescreen/ClubScreen';
+import THEME from '../../Constants/color';
 
 const Home = () => {
   const TopTabs = createMaterialTopTabNavigator();
-  
+
   return (
     <TopTabs.Navigator
       screenOptions={{
         tabBarIndicatorStyle: {
-          backgroundColor: '#ffa601ff', // Custom indicator color
+          backgroundColor: THEME.light.primary, // Custom indicator color
         },
         tabBarLabelStyle: {
           fontSize: 14,
@@ -21,18 +22,18 @@ const Home = () => {
         tabBarStyle: {
           backgroundColor: '#fff', // Tab bar background
         },
-        tabBarActiveTintColor: '#e46419ff', // Active tab text color
-        tabBarInactiveTintColor: '#6d7075ff', // Inactive tab text color
+        tabBarActiveTintColor: THEME.light.primary, // Active tab text color
+        tabBarInactiveTintColor: THEME.light.muted, // Inactive tab text color
       }}
     >
-      <TopTabs.Screen 
-        name="ForYou" 
-        component={ForYouScreen} 
+      <TopTabs.Screen
+        name="ForYou"
+        component={ForYouScreen}
         options={{ title: 'For You' }}
       />
-      <TopTabs.Screen 
-        name="Club" 
-        component={ClubScreen} 
+      <TopTabs.Screen
+        name="Club"
+        component={ClubScreen}
         options={{ title: 'Club' }}
       />
     </TopTabs.Navigator>

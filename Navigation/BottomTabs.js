@@ -7,6 +7,7 @@ import MyCricket from '../Screens/AppScreen/MyCricket';
 import Community from '../Screens/AppScreen/Community';
 import StoreScreen from '../Screens/AppScreen/StoreScreen';
 import { CommunityIcon, CricketIcon, HomeIcon, LookingIcon, StoreIcon } from '../Assets/Icons/SVGIcons';
+import THEME from '../Constants/color';
 
 const Tabs = createBottomTabNavigator();
 
@@ -15,10 +16,11 @@ const BottomTabs = () => {
         <Tabs.Navigator
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: '#ff0000',
-                tabBarInactiveTintColor: '#8e8e93',
+                tabBarActiveTintColor: THEME.light.primary,
+                tabBarInactiveTintColor: THEME.light.gray[800],
                 tabBarStyle: styles.tabBar,
                 tabBarLabelStyle: styles.tabBarLabel,
+
             }}
         >
             <Tabs.Screen
@@ -26,10 +28,10 @@ const BottomTabs = () => {
                 component={Home}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <HomeIcon 
-                            stroke={color} 
-                            width={size} 
-                            height={size} 
+                        <HomeIcon
+                            stroke={color}
+                            width={size}
+                            height={size}
                             opacity={focused ? 1 : 0.7}
                         />
                     ),
@@ -40,10 +42,10 @@ const BottomTabs = () => {
                 component={Looking}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <LookingIcon 
-                            stroke={color} 
-                            width={size} 
-                            height={size} 
+                        <LookingIcon
+                            stroke={color}
+                            width={size}
+                            height={size}
                             opacity={focused ? 1 : 0.7}
                         />
                     ),
@@ -53,12 +55,12 @@ const BottomTabs = () => {
                 name='MyCricket'
                 component={MyCricket}
                 options={{
-                    
+
                     tabBarIcon: ({ color, size, focused }) => (
-                        <CricketIcon 
-                            fill={color} 
-                            width={size} 
-                            height={size} 
+                        <CricketIcon
+                            fill={color}
+                            width={size}
+                            height={size}
                             opacity={focused ? 1 : 0.7}
                         />
                     ),
@@ -69,10 +71,10 @@ const BottomTabs = () => {
                 component={Community}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <CommunityIcon 
-                            fill={color} 
-                            width={size} 
-                            height={size} 
+                        <CommunityIcon
+                            fill={color}
+                            width={size}
+                            height={size}
                             opacity={focused ? 1 : 0.7}
                         />
                     ),
@@ -83,10 +85,10 @@ const BottomTabs = () => {
                 component={StoreScreen}
                 options={{
                     tabBarIcon: ({ color, size, focused }) => (
-                        <StoreIcon 
-                            stroke={color} 
-                            width={size} 
-                            height={size} 
+                        <StoreIcon
+                            stroke={color}
+                            width={size}
+                            height={size}
                             opacity={focused ? 1 : 0.7}
                         />
                     ),
@@ -110,6 +112,7 @@ const styles = StyleSheet.create({
     tabBarLabel: {
         fontSize: 12,
         fontWeight: '500',
+        color: THEME.light.gray[400],
         marginBottom: 5,
     },
 });

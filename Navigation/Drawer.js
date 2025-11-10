@@ -19,45 +19,57 @@ import SharetheApp from '../Screens/AppScreen/DrawerScreens/SharetheApp';
 import RateUs from '../Screens/AppScreen/DrawerScreens/RateUs';
 import AppCode from '../Screens/AppScreen/DrawerScreens/AppCode';
 import MyPerformance from '../Screens/AppScreen/DrawerScreens/MyPerformance';
-import { HomeIcon } from '../Assets/Icons/SVGIcons';
+import { AppCodeIcon, AssociationIcon, BagIcon, ClubIcon, ContectIcon, CrickAwardsIcon, CricketIcon, HomeIcon, LiveIcon, PlayerLeaderboardIcon, RateUsIcon, ShareIcon, StartMatchIcon, TeamLeaderBoardIcon, TrophyIcon, TryIcon } from '../Assets/Icons/SVGIcons';
 import { s, vs } from 'react-native-size-matters';
 import CustomDrawer from '../Components/DrawerComponent/CustomDrawer';
+import THEME from '../Constants/color';
+
+import HeaderRight from '../Components/HomeComponents/HeaderRight';
+import HeaderLeft from '../Components/HomeComponents/HeaderLeft';
 const DrawerTabs = createDrawerNavigator();
 const Drawer = () => {
     return (
         <DrawerTabs.Navigator
             drawerContent={props => <CustomDrawer {...props} />}
-             screenOptions={{
+            screenOptions={{
                 drawerActiveBackgroundColor: '#fff',
                 drawerActiveTintColor: '#dd2424ff',
                 drawerInactiveTintColor: '#6d7075ff',
                 headerShown: true,
                 drawerPosition: 'left',
-                drawerLabelStyle: {
-                    marginLeft: s(0),
-                    // fontFamily: "Roboto-Medium",
-                    fontSize: s(12)
-                },
+                drawerLabelStyle: { marginLeft: s(0), fontSize: s(12) },
                 drawerStyle: {
                     width: "80%",
-                    // Add any additional styles for the drawer here
+                    borderTopLeftRadius: 0,
+                    borderTopRightRadius: 0,
+                    borderBottomLeftRadius: 0,
+                    borderBottomRightRadius: 0,
                 },
-                headerStyle: {
-                    // backgroundColor: "red",
-                    height: vs(45)
-                },
-                // headerRight: () => HeaderRightContainer()
+                headerStyle: { height: vs(45) }
             }}
         >
+
             <DrawerTabs.Screen
                 name='BottomTabs'
                 component={BottomTabs}
                 options={{
-                    title: 'Home',
+
+
+                    title: '',
+
                     drawerIcon: ({ color, size }) => (
                         <HomeIcon stroke={color} width={size} height={size} />
                     ),
-                    headerShown: true
+                    headerShown: true,
+                    headerRight: () => <HeaderRight />,
+                    headerLeft: () => <HeaderLeft />,
+                    headerStyle: {
+                        height: vs(40),
+                        backgroundColor: THEME.light.primary
+                    },
+                    drawerItemStyle: { display: 'none' },
+                    // drawerLabel :()=>null
+                    drawerLabel: '',
                 }}
             />
             <DrawerTabs.Screen
@@ -66,9 +78,10 @@ const Drawer = () => {
                 options={{
                     title: 'Tournament',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <TrophyIcon fill={color} width={size} height={size} />
                     ),
-                    headerShown: true
+                    headerShown: true,
+                    drawerLabel:''
                 }}
             />
             <DrawerTabs.Screen
@@ -77,7 +90,7 @@ const Drawer = () => {
                 options={{
                     title: 'Start A Match',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <StartMatchIcon fill={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -88,7 +101,7 @@ const Drawer = () => {
                 options={{
                     title: 'Go Live',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <LiveIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -99,7 +112,7 @@ const Drawer = () => {
                 options={{
                     title: 'My Cricket',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <CricketIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -110,7 +123,7 @@ const Drawer = () => {
                 options={{
                     title: 'My Performance',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <TryIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -121,7 +134,7 @@ const Drawer = () => {
                 options={{
                     title: 'Cricket Heroes Store',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <BagIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -132,7 +145,7 @@ const Drawer = () => {
                 options={{
                     title: 'Player Leaderboard',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <PlayerLeaderboardIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -143,7 +156,7 @@ const Drawer = () => {
                 options={{
                     title: 'Team Leaderboard',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <TeamLeaderBoardIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -154,7 +167,7 @@ const Drawer = () => {
                 options={{
                     title: 'Cricket Heroes Awards',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <CrickAwardsIcon fill={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -165,7 +178,7 @@ const Drawer = () => {
                 options={{
                     title: 'Associations',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <AssociationIcon fill={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -176,7 +189,7 @@ const Drawer = () => {
                 options={{
                     title: 'Clubs',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <ClubIcon stroke={color} fill={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -187,7 +200,7 @@ const Drawer = () => {
                 options={{
                     title: 'Contact',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <ContectIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -198,7 +211,7 @@ const Drawer = () => {
                 options={{
                     title: 'Share the App',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <ShareIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -209,7 +222,7 @@ const Drawer = () => {
                 options={{
                     title: 'Rate Us',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <RateUsIcon stroke={color} fill={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
@@ -220,7 +233,7 @@ const Drawer = () => {
                 options={{
                     title: 'App Code',
                     drawerIcon: ({ color, size }) => (
-                        <HomeIcon stroke={color} width={size} height={size} />
+                        <AppCodeIcon stroke={color} width={size} height={size} />
                     ),
                     headerShown: true
                 }}
