@@ -1,10 +1,12 @@
-import { FlatList, Image, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React from 'react'
+import { FlatList, Image, Modal, Pressable, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import THEME from '../../../Constants/color'
-import { s } from 'react-native-size-matters'
+import { s, vs } from 'react-native-size-matters'
 import { CommantIcon, LikeIcon, ShareIcon } from '../../../Assets/Icons/SVGIcons'
-
+import CommentScreen from '../Homescreen/CommentScreen';
+import { useNavigation } from '@react-navigation/native'
+import ShareModal from '../../../Components/HomeComponents/ShareModal';
 const cricketPosts = [
   {
     id: 1,
@@ -59,6 +61,11 @@ const cricketPosts = [
 ];
 
 const ForYouScreen = () => {
+  const [ShareModalView, setShareModalView] = useState(false);
+  const navigation = useNavigation();
+  const handleCloseModal = () => {
+        setShareModalView(false);
+    };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor={THEME.light.primary} barStyle={'light-content'} />
@@ -112,23 +119,48 @@ const ForYouScreen = () => {
               </View>
               <Text style={styles.reactText}>395 reacts</Text>
             </View>
-            <View style={[styles.postcontrol, { borderTopWidth: s(1), borderColor: THEME.light.border }]}>
-              <TouchableOpacity style={styles.component}>
+            <View style={[styles.postcontrol, { borderTopWidth: s(1), borderBottomWidth: s(1), borderColor: THEME.light.border }]}>
+              <TouchableOpacity style={styles.reactCompnent} >
                 <LikeIcon width={s(16)} height={s(16)} fill={THEME.light.gray[500]} />
                 <Text style={styles.reactText}>React</Text>
+
               </TouchableOpacity>
-              <TouchableOpacity style={styles.component}>
+              <TouchableOpacity style={styles.reactCompnent} onPress={() => navigation.navigate('CommentScreen')}>
                 <CommantIcon width={s(16)} height={s(16)} stroke={THEME.light.gray[500]} />
                 <Text style={styles.reactText}>Comment</Text>
+
               </TouchableOpacity>
-              <TouchableOpacity style={styles.component}>
+              <TouchableOpacity style={styles.reactCompnent} onPress={() => setShareModalView(true)}>
                 <ShareIcon width={s(16)} height={s(16)} stroke={THEME.light.gray[500]} />
                 <Text style={styles.reactText}>Share</Text>
+
               </TouchableOpacity>
+
+            </View>
+            <View style={styles.CommantContaine}>
+              <View style={styles.AvtarContainer}>
+                <Image
+                  source={{ uri: 'https://images.unsplash.com/photo-1615109398623-88346a601842?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFufGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500' }}
+                  style={{ width: "100%", height: "100%" }}
+                  resizeMode='cover'
+                />
+
+              </View>
+              <Pressable style={styles.CommentBox} onPress={() => navigation.navigate('CommentScreen')}>
+                <Text style={styles.commentUser}>Faizan Khan </Text>
+                <Text style={{ fontSize: s(10), color: THEME.light.gray[500] }}>you rae playing well .</Text>
+
+              </Pressable>
+
             </View>
           </View>
         )}
       />
+      {
+
+        ShareModalView && <ShareModal onPress={handleCloseModal} />
+      }
+
     </SafeAreaView>
   )
 }
@@ -142,18 +174,19 @@ const styles = StyleSheet.create({
   },
   PostCard: {
     width: "100%",
-    height: s(320),
+    height: s(400),
     backgroundColor: THEME.light.gray[200],
     marginVertical: s(5),
-    borderRadius: s(10),
+    // borderRadius: s(10),
     overflow: 'hidden',
   },
   postcontrol: {
     width: "100%",
     backgroundColor: THEME.light.white,
     // height: s(40),
+    // paddingVertical: s(5),
     flexDirection: "row",
-    paddingHorizontal: s(25),
+    // paddingHorizontal: s(25),
     justifyContent: "space-between",
     alignItems: 'center',
   },
@@ -174,14 +207,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: THEME.light.text,
   },
-  component: {
-    flexDirection: "row",
-    // backgroundColor:"red",
-    paddingVertical: s(10),
-    paddingHorizontal: s(5),
-    alignItems: "center",
-    gap: s(6)
-  },
   reactText: {
     fontSize: s(10),
     color: THEME.light.muted
@@ -196,5 +221,41 @@ const styles = StyleSheet.create({
   },
   reactImageContainer: {
     flexDirection: "row"
+  },
+  CommantContaine: {
+    width: "100%",
+    height: s(50),
+    backgroundColor: THEME.light.white,
+    flexDirection: "row",
+    paddingHorizontal: s(10),
+    paddingVertical: vs(5),
+    gap: s(6)
+
+  },
+  AvtarContainer: {
+    width: s(25),
+    height: s(25),
+    backgroundColor: THEME.light.gray[300],
+    borderRadius: s(100),
+    overflow: "hidden"
+  },
+  CommentBox: {
+    flex: 1,
+    // padding:s(10),
+    backgroundColor: THEME.light.gray[200],
+    borderRadius: s(8),
+    paddingHorizontal: s(10)
+  },
+  commentUser: {
+    fontSize: s(12),
+    color: THEME.light.muted
+  },
+  reactCompnent: {
+    // backgroundColor: "red",
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: s(10)
   }
+
 })

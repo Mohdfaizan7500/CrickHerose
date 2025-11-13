@@ -10,6 +10,8 @@ export const LIGHT_THEME = {
   yellow: "#F59E0B",
   pink: "#F386B9",
   sky: "#51C8FF",
+  cyan: "#4fafaaff",
+
 
   bg: "#FFFFFF",           // Background
   text: "#1F2937",         // Main text
@@ -42,6 +44,7 @@ export const DARK_THEME = {
   yellow: "#FBBF24",
   pink: "#F59AC9",
   sky: "#6BD4FF",
+   cyan: "#4fafaaff",
 
   bg: "#0F172A",            // Dark background
   text: "#F1F5F9",          // Light text
@@ -49,7 +52,8 @@ export const DARK_THEME = {
   white: "#1E293B",         // Dark surface
   black: "#FFFFFF",         // Inverted
   border: "#334155",
-  foreground: "#FF8A3D",    // Accent color
+  foreground: "#FF8A3D",
+  // Accent color
 
   gray: {
     100: "#1E293B",

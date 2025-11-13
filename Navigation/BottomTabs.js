@@ -16,17 +16,17 @@ const BottomTabs = () => {
         <Tabs.Navigator
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: THEME.light.primary,
-                tabBarInactiveTintColor: THEME.light.gray[800],
+                tabBarActiveTintColor: THEME.light.primary, // Blue color for active
+                tabBarInactiveTintColor: '#8E8E93', // Gray color for inactive
                 tabBarStyle: styles.tabBar,
                 tabBarLabelStyle: styles.tabBarLabel,
-
             }}
         >
             <Tabs.Screen
                 name='Home'
                 component={Home}
                 options={{
+                    tabBarLabel: 'Home',
                     tabBarIcon: ({ color, size, focused }) => (
                         <HomeIcon
                             stroke={color}
@@ -41,6 +41,7 @@ const BottomTabs = () => {
                 name='Looking'
                 component={Looking}
                 options={{
+                    tabBarLabel: 'Looking',
                     tabBarIcon: ({ color, size, focused }) => (
                         <LookingIcon
                             stroke={color}
@@ -55,7 +56,7 @@ const BottomTabs = () => {
                 name='MyCricket'
                 component={MyCricket}
                 options={{
-
+                    tabBarLabel: 'My Cricket',
                     tabBarIcon: ({ color, size, focused }) => (
                         <CricketIcon
                             fill={color}
@@ -70,6 +71,7 @@ const BottomTabs = () => {
                 name='Community'
                 component={Community}
                 options={{
+                    tabBarLabel: 'Community',
                     tabBarIcon: ({ color, size, focused }) => (
                         <CommunityIcon
                             fill={color}
@@ -84,6 +86,7 @@ const BottomTabs = () => {
                 name='StoreScreen'
                 component={StoreScreen}
                 options={{
+                    tabBarLabel: 'Store',
                     tabBarIcon: ({ color, size, focused }) => (
                         <StoreIcon
                             stroke={color}
@@ -112,7 +115,6 @@ const styles = StyleSheet.create({
     tabBarLabel: {
         fontSize: 12,
         fontWeight: '500',
-        color: THEME.light.gray[400],
         marginBottom: 5,
     },
 });
