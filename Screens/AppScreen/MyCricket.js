@@ -3,11 +3,7 @@ import React, { useState, useCallback, useRef } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import THEME from '../../Constants/color';
 import { s, vs } from 'react-native-size-matters';
-import Matches from '../AppScreen/MyCricketScreens/Matches';
-import Tournaments from '../AppScreen/MyCricketScreens/Tournaments';
-import Teams from '../AppScreen/MyCricketScreens/Teams';
-import Stats from '../AppScreen/MyCricketScreens/Stats';
-import Highlights from '../AppScreen/MyCricketScreens/Highlights';
+import Matches from '../../Components/MyCricketComponent/Matches';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 
@@ -18,24 +14,77 @@ const MyCricket = () => {
 
   const tabs = ['Match', 'Tournaments', 'Teams', 'Stats', 'Highlights'];
 
-  // Handle scroll to next tab from Matches component
-  const handleScrollToNext = useCallback(() => {
-    console.log('Scrolling to next tab from Matches');
-    const nextTab = 1; // Jump to Tournaments
-    setSelectedTab(nextTab);
-    screenRef.current?.scrollToIndex({ index: nextTab, animated: true });
-    tabRef.current?.scrollToIndex({ index: nextTab, animated: true, viewPosition: 0.5 });
-  }, []);
+  // Handle scroll to next/previous tab from Matches component - FIXED
+  const handleScrollToTab = useCallback((direction) => {
+    console.log('Scrolling to:', direction);
+    
+    let newTab;
+    if (direction === 'right') {
+      // Scroll to next tab (swipe RIGHT from last inner tab)
+      newTab = (selectedTab + 1) % tabs.length;
+    } else if (direction === 'left') {
+      // Scroll to previous tab (swipe LEFT from first inner tab)
+      newTab = selectedTab === 0 ? tabs.length - 1 : selectedTab - 1;
+    }
+    
+    console.log('Switching from tab', selectedTab, 'to tab', newTab);
+    
+    setSelectedTab(newTab);
+    screenRef.current?.scrollToIndex({ index: newTab, animated: true });
+    tabRef.current?.scrollToIndex({ index: newTab, animated: true, viewPosition: 0.5 });
+  }, [selectedTab, tabs.length]);
 
   const screens = [
-    { 
-      id: 1, 
-      screen: <Matches onScrollToNext={handleScrollToNext} /> 
+    {
+      id: 1,
+      screen: <Matches 
+        tabsname={['My Matches', 'Played', 'Network', 'All']} 
+        onScrollToTab={handleScrollToTab}
+        outerTabName="Match"
+        outerTabIndex={0}
+        totalOuterTabs={tabs.length}
+      />
     },
-    { id: 2, screen: <Tournaments /> },
-    { id: 3, screen: <Teams /> },
-    { id: 4, screen: <Stats /> },
-    { id: 5, screen: <Highlights /> },
+    { 
+      id: 2, 
+      screen: <Matches 
+        tabsname={['My Tournaments', 'Participating', 'Network', 'All']} 
+        onScrollToTab={handleScrollToTab}
+        outerTabName="Tournaments"
+        outerTabIndex={1}
+        totalOuterTabs={tabs.length}
+      /> 
+    },
+    { 
+      id: 3, 
+      screen: <Matches 
+        tabsname={['My Team', 'Opponents', 'Following', 'All Teams']} 
+        onScrollToTab={handleScrollToTab}
+        outerTabName="Teams"
+        outerTabIndex={2}
+        totalOuterTabs={tabs.length}
+      /> 
+    },
+    { 
+      id: 4, 
+      screen: <Matches 
+        tabsname={['Batting', 'Bowling', 'Fielding', 'Captaincy']} 
+        onScrollToTab={handleScrollToTab}
+        outerTabName="Stats"
+        outerTabIndex={3}
+        totalOuterTabs={tabs.length}
+      /> 
+    },
+    { 
+      id: 5, 
+      screen: <Matches 
+        tabsname={['My Highlights', 'Downloads', 'Shared']} 
+        onScrollToTab={handleScrollToTab}
+        outerTabName="Highlights"
+        outerTabIndex={4}
+        totalOuterTabs={tabs.length}
+      /> 
+    },
   ];
 
   const headerData = [
@@ -121,10 +170,10 @@ const MyCricket = () => {
         </TouchableOpacity>
       </View>
 
-      {/* Screen Carousel - Enable scrolling for all tabs */}
+      {/* Screen Carousel - ENABLE outer scrolling for manual switching */}
       <FlatList
         ref={screenRef}
-        scrollEnabled={true} // Enable scrolling for all tabs
+        scrollEnabled={true} // Enable outer scrolling
         horizontal
         pagingEnabled
         data={screens}
@@ -138,6 +187,9 @@ const MyCricket = () => {
           offset: SCREEN_WIDTH * index,
           index,
         })}
+        // Add some resistance at edges to make inner tab switching easier
+        bounces={true}
+        overScrollMode="always"
       />
     </SafeAreaView>
   );
