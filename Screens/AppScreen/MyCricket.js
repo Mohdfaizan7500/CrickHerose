@@ -18,15 +18,26 @@ const MyCricket = () => {
 
   const tabs = ['Match', 'Tournaments', 'Teams', 'Stats', 'Highlights'];
 
+  // Handle scroll to next tab from Matches component
+  const handleScrollToNext = useCallback(() => {
+    console.log('Scrolling to next tab from Matches');
+    const nextTab = 1; // Jump to Tournaments
+    setSelectedTab(nextTab);
+    screenRef.current?.scrollToIndex({ index: nextTab, animated: true });
+    tabRef.current?.scrollToIndex({ index: nextTab, animated: true, viewPosition: 0.5 });
+  }, []);
+
   const screens = [
-    { id: 1, screen: <Matches /> },
+    { 
+      id: 1, 
+      screen: <Matches onScrollToNext={handleScrollToNext} /> 
+    },
     { id: 2, screen: <Tournaments /> },
     { id: 3, screen: <Teams /> },
     { id: 4, screen: <Stats /> },
     { id: 5, screen: <Highlights /> },
   ];
 
-  /** 🔹 Heading & Button text based on selectedTab */
   const headerData = [
     { heading: 'Want to start a match?', button: 'Start', color: THEME.light.cyan },
     { heading: 'Want to host a tournament?', button: 'Register', color: THEME.light.cyan },
@@ -35,14 +46,12 @@ const MyCricket = () => {
     { heading: 'Want to live stream your match?', button: 'Go Live', color: THEME.light.cyan },
   ];
 
-  /** 🔹 When tab is pressed, scroll FlatList horizontally */
   const onTabPress = useCallback((index) => {
     setSelectedTab(index);
     screenRef.current?.scrollToIndex({ index, animated: true });
-    tabRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.5 }); // center active tab
+    tabRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.5 });
   }, []);
 
-  /** 🔹 When user swipes screen, update active tab and scroll tab bar */
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length > 0) {
       const currentIndex = viewableItems[0].index;
@@ -85,12 +94,11 @@ const MyCricket = () => {
     return <View style={styles.screen}>{item.screen}</View>;
   }, []);
 
-  /** 🔹 Current header + button info */
   const currentHeader = headerData[selectedTab];
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* 🔹 Horizontal Scrollable Tab Bar */}
+      {/* Horizontal Scrollable Tab Bar */}
       <View>
         <FlatList
           ref={tabRef}
@@ -100,15 +108,10 @@ const MyCricket = () => {
           keyExtractor={(item, index) => index.toString()}
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.tabContainer}
-          getItemLayout={(_, index) => ({
-            length: s(108),
-            offset: s(108) * index,
-            index,
-          })}
         />
       </View>
 
-      {/* 🔹 Dynamic Header Section */}
+      {/* Dynamic Header Section */}
       <View style={styles.HeadingWithButton}>
         <Text style={styles.heading}>{currentHeader.heading}</Text>
         <TouchableOpacity
@@ -118,16 +121,16 @@ const MyCricket = () => {
         </TouchableOpacity>
       </View>
 
-      {/* 🔹 Screen Carousel */}
+      {/* Screen Carousel - Enable scrolling for all tabs */}
       <FlatList
         ref={screenRef}
+        scrollEnabled={true} // Enable scrolling for all tabs
         horizontal
         pagingEnabled
         data={screens}
         renderItem={renderScreen}
         keyExtractor={(item, index) => index.toString()}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.screenCarousel}
         onViewableItemsChanged={onViewableItemsChanged}
         viewabilityConfig={viewConfigRef.current}
         getItemLayout={(_, index) => ({
@@ -149,10 +152,11 @@ const styles = StyleSheet.create({
   },
   tabContainer: {
     backgroundColor: THEME.light.bg,
+    paddingHorizontal: s(10),
   },
   tab: {
-    paddingHorizontal: s(30),
-    paddingVertical: s(10),
+    paddingHorizontal: s(20),
+    paddingVertical: s(12),
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: s(4),
@@ -161,23 +165,18 @@ const styles = StyleSheet.create({
     fontSize: s(12),
     fontWeight: '500',
   },
-  screenCarousel: {},
   screen: {
     width: SCREEN_WIDTH,
-    backgroundColor: THEME.light.bg,
-  },
-  screenText: {
-    fontSize: s(16),
-    fontWeight: '700',
-    color: THEME.light.text,
+    flex: 1,
   },
   HeadingWithButton: {
     width: '100%',
-    paddingVertical: s(5),
+    paddingVertical: s(10),
     flexDirection: 'row',
-    paddingHorizontal: s(10),
+    paddingHorizontal: s(20),
     justifyContent: 'space-between',
     alignItems: 'center',
+    backgroundColor: THEME.light.bg,
   },
   buttonText: {
     fontSize: s(12),
@@ -185,8 +184,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   button: {
-    paddingHorizontal: s(10),
-    paddingVertical: s(4),
+    paddingHorizontal: s(15),
+    paddingVertical: s(6),
     borderRadius: s(50),
   },
   heading: {

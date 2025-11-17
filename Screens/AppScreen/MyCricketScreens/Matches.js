@@ -1,20 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import Matches from '../../../Components/MyCricketComponent/Matches'
 
-const Matches = () => {
+const MatchesScreen = () => {
   return (
-    <SafeAreaView style={styles.conatiner}>
-      <Text>Matches</Text>
-    </SafeAreaView>
+    <Matches tabsname={['My Matches', 'Played', 'Netowrk', 'All']} />
   )
 }
 
-export default Matches
+export default MatchesScreen
 
-const styles = StyleSheet.create({
-    conatiner:{
-        flex:1,
-        // backgroundColor:"red"
-    }
-})
+const styles = StyleSheet.create({})

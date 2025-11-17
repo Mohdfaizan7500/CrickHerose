@@ -1,11 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+// import Matches from './Matches'
+import Matches from '../../../Components/MyCricketComponent/Matches';
 
 const Stats = () => {
   return (
-    <View>
-      <Text>Stats</Text>
-    </View>
+    <Matches tabsname={['Batting', 'Bowling', 'Fielding', 'Captain']} />
+
   )
 }
 
