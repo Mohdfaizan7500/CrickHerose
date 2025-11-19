@@ -4,7 +4,7 @@ import Matches from '../../../Components/MyCricketComponent/Matches'
 
 const MatchesScreen = () => {
   return (
-    <Matches tabsname={['My Matches', 'Played', 'Netowrk', 'All']} />
+    <Matches tabsname={['My', 'Played', 'Netowrk', 'All']} />
   )
 }
 

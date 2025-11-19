@@ -2,8 +2,9 @@ import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from
 import React, { useState, useRef } from 'react'
 import { s, vs } from 'react-native-size-matters'
 import THEME from '../../Constants/color'
+import StartMatch from './StartMatch'
 
-const Matches = ({ onScrollToTab, tabsname, outerTabName, outerTabIndex, totalOuterTabs }) => {
+const Matches = ({ onScrollToTab, tabsname, outerTabName, outerTabIndex, totalOuterTabs, screen }) => {
     const tabs = tabsname || ['My Matches', 'Played', 'Network', 'All']
     const [activeTab, setActiveTab] = useState(0)
     const scrollViewRef = useRef(null)
@@ -45,7 +46,7 @@ const Matches = ({ onScrollToTab, tabsname, outerTabName, outerTabIndex, totalOu
         const contentOffsetX = event.nativeEvent.contentOffset.x
         const screenWidth = Dimensions.get('window').width
         const currentIndex = Math.round(contentOffsetX / screenWidth)
-        
+
         if (currentIndex !== activeTab) {
             setActiveTab(currentIndex)
         }
@@ -54,15 +55,15 @@ const Matches = ({ onScrollToTab, tabsname, outerTabName, outerTabIndex, totalOu
     // Handle scroll end to detect edge scrolling - FIXED LOGIC
     const handleScrollEnd = (event) => {
         if (!isScrolling.current) return
-        
+
         isScrolling.current = false
         const contentOffsetX = event.nativeEvent.contentOffset.x
         const screenWidth = Dimensions.get('window').width
         const maxScrollX = screenWidth * (tabs.length - 1)
-        
+
         // Calculate scroll direction and distance
         const scrollDistance = contentOffsetX - startOffsetX.current
-        
+
         console.log('Scroll ended:', {
             contentOffsetX,
             maxScrollX,
@@ -71,7 +72,7 @@ const Matches = ({ onScrollToTab, tabsname, outerTabName, outerTabIndex, totalOu
             startOffset: startOffsetX.current,
             hasSwitched: hasSwitchedTabs.current
         })
-        
+
         // Only process edge detection if we haven't already switched tabs in this gesture
         if (!hasSwitchedTabs.current) {
             // FIXED: If user scrolled beyond the last tab to the RIGHT (positive scrollDistance)
@@ -80,7 +81,7 @@ const Matches = ({ onScrollToTab, tabsname, outerTabName, outerTabIndex, totalOu
                 hasSwitchedTabs.current = true
                 onScrollToTab?.('right')
             }
-            
+
             // FIXED: If user scrolled beyond the first tab to the LEFT (negative scrollDistance)
             if (activeTab === 0 && scrollDistance > 50) {
                 console.log('Scrolling beyond first tab to the LEFT - going to previous outer tab')
@@ -132,78 +133,11 @@ const Matches = ({ onScrollToTab, tabsname, outerTabName, outerTabIndex, totalOu
                 </ScrollView>
             </View>
 
-            {/* Inner Tabs ScrollView */}
-            <ScrollView
-                ref={scrollViewRef}
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.scrollviewStyle}
-                onScroll={handleScroll}
-                onScrollBeginDrag={handleScrollBegin}
-                onMomentumScrollEnd={handleScrollEnd}
-                scrollEventThrottle={16}
-                bounces={true}
-                overScrollMode="always"
-                decelerationRate="normal"
-            >
-                {tabs.map((tab, index) => (
-                    <View
-                        key={index}
-                        style={[
-                            styles.screen,
-                            { backgroundColor: screenColors[index % screenColors.length] }
-                        ]}
-                    >
-                        <Text style={styles.screenTitle}>{outerTabName}</Text>
-                        <Text style={styles.screenText}>Inner Tab: {tab}</Text>
-                        <Text style={styles.screenText}>{index + 1} of {tabs.length}</Text>
-                        
-                        {/* Dynamic hints */}
-                        <View style={styles.hintContainer}>
-                            {index === tabs.length - 1 ? (
-                                <>
-                                    <Text style={styles.hintText}>🎯 Last inner tab</Text>
-                                    <Text style={styles.hintText}>➡️ Swipe right for next outer tab</Text>
-                                </>
-                            ) : index === 0 ? (
-                                <>
-                                    <Text style={styles.hintText}>🎯 First inner tab</Text>
-                                    <Text style={styles.hintText}>⬅️ Swipe left for previous outer tab</Text>
-                                </>
-                            ) : (
-                                <>
-                                    <Text style={styles.hintText}>🔄 Swipe left/right</Text>
-                                    <Text style={styles.hintText}>or tap tabs above</Text>
-                                </>
-                            )}
-                        </View>
+            <View style={{ flex: 1, backgroundColor: THEME.light.red }}>
+                {screen[activeTab]}
+            </View>
 
-                        {/* Progress indicator */}
-                        <View style={styles.progressContainer}>
-                            <View style={styles.progressBar}>
-                                <View 
-                                    style={[
-                                        styles.progressFill,
-                                        { width: `${((index + 1) / tabs.length) * 100}%` }
-                                    ]} 
-                                />
-                            </View>
-                            <Text style={styles.progressText}>
-                                {index + 1}/{tabs.length}
-                            </Text>
-                        </View>
 
-                        {/* Status indicator */}
-                        <View style={styles.statusContainer}>
-                            <Text style={styles.statusText}>
-                                {index === tabs.length - 1 ? '📍 At last tab - Swipe RIGHT for next' : 
-                                 index === 0 ? '📍 At first tab - Swipe LEFT for previous' : '📍 Middle tab'}
-                            </Text>
-                        </View>
-                    </View>
-                ))}
-            </ScrollView>
         </View>
     )
 }

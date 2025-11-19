@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StatusBar, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import Home from '../Screens/AppScreen/Home'
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -26,9 +26,13 @@ import THEME from '../Constants/color';
 
 import HeaderRight from '../Components/HomeComponents/HeaderRight';
 import HeaderLeft from '../Components/HomeComponents/HeaderLeft';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const DrawerTabs = createDrawerNavigator();
 const Drawer = () => {
+
+    const instance = useSafeAreaInsets();
     return (
+        // <View style={{flex:1,backgroundColor:"red"}}>
         <DrawerTabs.Navigator
             drawerContent={props => <CustomDrawer {...props} />}
             screenOptions={{
@@ -45,7 +49,7 @@ const Drawer = () => {
                     borderBottomLeftRadius: 0,
                     borderBottomRightRadius: 0,
                 },
-                headerStyle: { height: vs(45) }
+                headerStyle: { height: vs(45), paddingTop: s(100) }
             }}
         >
 
@@ -65,6 +69,7 @@ const Drawer = () => {
                     headerLeft: () => <HeaderLeft />,
                     headerStyle: {
                         height: vs(40),
+                        marginTop: s(10),
                         backgroundColor: THEME.light.primary
                     },
                     drawerItemStyle: { display: 'none' },
@@ -81,7 +86,7 @@ const Drawer = () => {
                         <TrophyIcon fill={color} width={size} height={size} />
                     ),
                     headerShown: true,
-                    drawerLabel:''
+                    drawerLabel: ''
                 }}
             />
             <DrawerTabs.Screen
@@ -239,6 +244,7 @@ const Drawer = () => {
                 }}
             />
         </DrawerTabs.Navigator>
+        // </View>
     )
 }
 

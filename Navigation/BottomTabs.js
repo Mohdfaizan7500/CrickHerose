@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StatusBar, StyleSheet } from 'react-native';
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Home from '../Screens/AppScreen/Home';
@@ -8,18 +8,28 @@ import Community from '../Screens/AppScreen/Community';
 import StoreScreen from '../Screens/AppScreen/StoreScreen';
 import { CommunityIcon, CricketIcon, HomeIcon, LookingIcon, StoreIcon } from '../Assets/Icons/SVGIcons';
 import THEME from '../Constants/color';
+import { SafeAreaInsetsContext, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { s } from 'react-native-size-matters';
 
 const Tabs = createBottomTabNavigator();
 
 const BottomTabs = () => {
+
+    const insets = useSafeAreaInsets();
+    console.log("safe insets:", insets);
+    console.log("StatusBar Height:", StatusBar.currentHeight);
+
     return (
+        // <SafeAreaView style={{ flex: 1 }}>
         <Tabs.Navigator
             screenOptions={{
                 headerShown: false,
                 tabBarActiveTintColor: THEME.light.primary, // Blue color for active
                 tabBarInactiveTintColor: '#8E8E93', // Gray color for inactive
-                tabBarStyle: styles.tabBar,
+                tabBarStyle: [styles.tabBar, { marginBottom: insets.bottom }],
                 tabBarLabelStyle: styles.tabBarLabel,
+
+
             }}
         >
             <Tabs.Screen
@@ -98,6 +108,7 @@ const BottomTabs = () => {
                 }}
             />
         </Tabs.Navigator>
+        // </SafeAreaView>
     );
 };
 
@@ -109,12 +120,13 @@ const styles = StyleSheet.create({
         borderTopWidth: 1,
         borderTopColor: '#f0f0f0',
         paddingBottom: 5,
+        // marginBottom: s(42),
         paddingTop: 5,
         height: 60,
     },
     tabBarLabel: {
         fontSize: 12,
         fontWeight: '500',
-        marginBottom: 5,
+        // marginBottom: 200,
     },
 });
