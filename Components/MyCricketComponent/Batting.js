@@ -15,7 +15,7 @@ const battingData = [
       id: 1,
       title: "Leather Ball",
       category: "WW",
-      image: "https://images.unsplash.com/photo-1592913400093-e50d0c0d7455?w=600&auto=format&fit=crop&q=60",
+      image: "https://plus.unsplash.com/premium_photo-1679917506585-2c7b89054610?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y3JpY2tldHxlbnwwfHwwfHx8MA%3D%3D",
       mainTitle: "Full Stats, Full Story",
       description: "Track every run, wicket, and pattern that defines your game with PRO",
       buttonText: "Try PRO Free"
@@ -33,7 +33,7 @@ const battingData = [
       id: 3,
       title: "Test Match",
       category: "TEST",
-      image: "https://images.unsplash.com/photo-1626968368074-2e0bd16c94e4?w=600&auto=format&fit=crop&q=60",
+      image: "https://plus.unsplash.com/premium_photo-1661890079209-72b76e49768f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y3JpY2tldHxlbnwwfHwwfHx8MA%3D%3D",
       mainTitle: "Advanced Statistics",
       description: "Deep dive into your batting patterns with professional analytics",
       buttonText: "View Details"
@@ -69,7 +69,7 @@ const battingData = [
       id: 7,
       title: "Domestic Cricket",
       category: "DOM",
-      image: "https://images.unsplash.com/photo-1553778263-73a83babd9e1?w=600&auto=format&fit=crop&q=60",
+      image: "https://images.unsplash.com/photo-1625401586060-f12be3d7cc57?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNyaWNrZXR8ZW58MHx8MHx8fDA%3D",
       mainTitle: "Domestic Records",
       description: "Track your performance in domestic tournaments and leagues",
       buttonText: "View Stats"
@@ -87,7 +87,7 @@ const battingData = [
       id: 9,
       title: "Tournament Play",
       category: "TRN",
-      image: "https://images.unsplash.com/photo-1518091043644-c1d445bba2c5?w=600&auto=format&fit=crop&q=60",
+      image: "https://plus.unsplash.com/premium_photo-1679656264640-90dbbaccc2b0?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGNyaWNrZXR8ZW58MHx8MHx8fDA%3D",
       mainTitle: "Tournament Stats",
       description: "Complete tournament performance analysis and insights",
       buttonText: "View Tournament"
@@ -105,7 +105,7 @@ const battingData = [
       id: 11,
       title: "Power Hitting",
       category: "PWR",
-      image: "https://images.unsplash.com/photo-1519452635269-0c38943b2c3e?w=600&auto=format&fit=crop&q=60",
+      image: "https://media.istockphoto.com/id/1255328634/photo/cricket-leather-ball-resting-on-bat-on-the-stadium-pitch.webp?a=1&b=1&s=612x612&w=0&k=20&c=CEgnKNnR0OdP6ULQYwJbq23ySZ2d22BHEfRApiRW6L4=",
       mainTitle: "Power Analysis",
       description: "Measure your hitting power and boundary scoring ability",
       buttonText: "Check Power"
@@ -132,7 +132,7 @@ const battingData = [
       id: 14,
       title: "Batting Partnerships",
       category: "PART",
-      image: "https://images.unsplash.com/photo-1552667466-07770ae11039?w=600&auto=format&fit=crop&q=60",
+      image: "https://media.istockphoto.com/id/641118744/photo/batsman-on-the-stadium-in-action.webp?a=1&b=1&s=612x612&w=0&k=20&c=n3CMktnHveGHZ9dipmnOPzckuDh_5SyV6bVS2yPKX50=",
       mainTitle: "Partnership Analysis",
       description: "Analyze your batting partnerships and running between wickets",
       buttonText: "Check Partnerships"

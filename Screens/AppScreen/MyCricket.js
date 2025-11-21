@@ -9,6 +9,7 @@ import Network from '../../Components/MyCricketComponent/Network';
 import Participate from '../../Components/MyCricketComponent/Participate';
 import Following from '../../Components/MyCricketComponent/Following';
 import Batting from '../../Components/MyCricketComponent/Batting';
+import Highlights from '../../Components/MyCricketComponent/Highlights';
 const SCREEN_WIDTH = Dimensions.get('window').width;
 
 const MyCricket = () => {
@@ -95,9 +96,9 @@ const MyCricket = () => {
         tabsname={['Batting', 'Bowling', 'Fielding', 'Captaincy']}
         screen={[
           <Batting />,
-          <SimpleScreen title="Bowling Stats" subtitle="Your bowling performance" />,
-          <SimpleScreen title="Fielding Stats" subtitle="Your fielding performance" />,
-          <SimpleScreen title="Captaincy Stats" subtitle="Your leadership stats" />
+          <Batting />,
+          <Batting />,
+          <Batting />,
         ]}
         onScrollToTab={handleScrollToTab}
         outerTabName="Stats"
@@ -110,8 +111,9 @@ const MyCricket = () => {
       screen: <Matches
         tabsname={['My Highlights', ' My Downloads']}
         screen={[
-          <SimpleScreen title="My Highlights" subtitle="Your personal highlights" />,
-          <SimpleScreen title="Downloads" subtitle="Downloaded highlights" />,
+          <Highlights />,
+          <Highlights />,
+
         ]}
         onScrollToTab={handleScrollToTab}
         outerTabName="Highlights"
