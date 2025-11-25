@@ -64,8 +64,8 @@ const ForYouScreen = () => {
   const [ShareModalView, setShareModalView] = useState(false);
   const navigation = useNavigation();
   const handleCloseModal = () => {
-        setShareModalView(false);
-    };
+    setShareModalView(false);
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor={THEME.light.primary} barStyle={'light-content'} />
