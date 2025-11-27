@@ -20,7 +20,6 @@ const BottomTabs = () => {
     console.log("StatusBar Height:", StatusBar.currentHeight);
 
     return (
-        // <SafeAreaView style={{ flex: 1 }}>
         <Tabs.Navigator
             screenOptions={{
                 headerShown: false,
@@ -93,10 +92,16 @@ const BottomTabs = () => {
                 }}
             />
             <Tabs.Screen
-                name='StoreScreen'
+                name="Store"
                 component={StoreScreen}
+                listeners={({ navigation }) => ({
+                    tabPress: (e) => {
+                        e.preventDefault();  // Stop default tab behavior
+                        navigation.navigate("StorwItem"); // Navigate to another screen
+                    },
+                })}
                 options={{
-                    tabBarLabel: 'Store',
+                    tabBarLabel: "Store",
                     tabBarIcon: ({ color, size, focused }) => (
                         <StoreIcon
                             stroke={color}
@@ -108,7 +113,6 @@ const BottomTabs = () => {
                 }}
             />
         </Tabs.Navigator>
-        // </SafeAreaView>
     );
 };
 

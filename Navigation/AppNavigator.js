@@ -5,6 +5,7 @@ import Home from '../Screens/AppScreen/Home';
 import BottomTabs from '../Navigation/BottomTabs';
 import Drawer from '../Navigation/Drawer';
 import CommentScreen from '../Screens/AppScreen/Homescreen/CommentScreen';
+import StorwItem from '../Screens/AppScreen/StorTabScreens/StorwItem'
 const AppNavigator = () => {
     const Stack = createStackNavigator();
     return (
@@ -12,6 +13,8 @@ const AppNavigator = () => {
 
             <Stack.Screen name='Drawer' component={Drawer} />
             <Stack.Screen name='CommentScreen' component={CommentScreen} options={{ animation: "slide_from_bottom" }} />
+            <Stack.Screen name='StorwItem' component={StorwItem} options={{ animation: "slide_from_right" }} />
+
 
         </Stack.Navigator>
     )

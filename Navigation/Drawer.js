@@ -86,7 +86,7 @@ const Drawer = () => {
                         <TrophyIcon fill={color} width={size} height={size} />
                     ),
                     headerShown: true,
-                    drawerLabel: ''
+                    drawerLabel: 'Add a Tournament/Series'
                 }}
             />
             <DrawerTabs.Screen
