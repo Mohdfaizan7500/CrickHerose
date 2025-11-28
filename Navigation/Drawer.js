@@ -85,7 +85,7 @@ const Drawer = () => {
                     drawerIcon: ({ color, size }) => (
                         <TrophyIcon fill={color} width={size} height={size} />
                     ),
-                    headerShown: true,
+                    headerShown: false,
                     drawerLabel: 'Add a Tournament/Series'
                 }}
             />
