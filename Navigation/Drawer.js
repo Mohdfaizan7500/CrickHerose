@@ -26,11 +26,9 @@ import THEME from '../Constants/color';
 
 import HeaderRight from '../Components/HomeComponents/HeaderRight';
 import HeaderLeft from '../Components/HomeComponents/HeaderLeft';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const DrawerTabs = createDrawerNavigator();
 const Drawer = () => {
 
-    const instance = useSafeAreaInsets();
     return (
         // <View style={{flex:1,backgroundColor:"red"}}>
         <DrawerTabs.Navigator
